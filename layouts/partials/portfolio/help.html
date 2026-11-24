@@ -10,6 +10,11 @@
 
 {{ if not $hp }}
   {{ warnf "help: no data/%s/help.yaml — run site-publish.py --project %s" $p $p }}
+{{ else if not $hp.needs }}
+  {{- /* Owner, 2026-11-24: "se o produto tem 0 help, nem apresenta o template
+     na página. mas deveria." — so the template renders NOTHING, and the fix is
+     upstream in agents/<x>/about/help.yaml, not here. No heading, no empty
+     state sentence: a section announcing zero needs is still a section asking. */ -}}
 {{ else }}
 <section class="help" aria-label="Help needed {{ $p }}">
   <h2>Help <small>{{ len ($hp.needs | default slice) }} needs</small></h2>
@@ -22,9 +27,5 @@
       {{ end }}
     </tbody>
   </table>
-
-  {{ if not $hp.needs }}
-  <p class="help-empty">Not asking for help right now.</p>
-  {{ end }}
 </section>
 {{ end }}

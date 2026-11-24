@@ -2,53 +2,79 @@
 schema_version: 2.0
 project: illo
 tier: experimental
-last_reconciled_at: "2026-11-09T13:56:25+00:00"
-reconciled_by: ""
+last_reconciled_at: "2026-11-24T14:10-05:00"
+reconciled_by: illo
+
 
 # illo — help.yaml
 #
-# ESTADO, não campanha. "Neste momento, esta é uma relação que o projeto
-# está aberto a receber."
+# Declaration of state, not a campaign.
+# Everything here is free and voluntary. Open source, commons. We respect the
+# volunteer's time and we give credit.
 #
-# Este arquivo declara estado. O AVISO mostrado a quem clica (gratuito,
-# voluntário, commons, respeitamos seu tempo, damos crédito) é COPY DE
-# PÁGINA — vive no site, não aqui.
-#
-# ---------------------------------------------------------------------------
-# PREENCHER
-#   reconciled_by  ->  quem populou este arquivo
-#   needs          ->  3 a 6 necessidades reais, cada uma com evidence.epic
-#
-# REGRAS
-#   1. need sem evidence.epic  -> o projector rebaixa para draft
-#   2. open sem time           -> o projector rebaixa para draft
-#   3. library: null           -> honesto. Não invente citação.
-#   4. só o que um VOLUNTÁRIO pode responder.
-#      "falta tempo", "falta dinheiro", "falta o owner" NÃO são needs.
-#   5. needs: []               -> estado válido: "não estamos pedindo agora"
-# ---------------------------------------------------------------------------
-#
-# EXEMPLO — apagar depois de preencher
-#
-# needs:
-#   - id: slug-unico
-#     type: contribution        # contribution | testing | conversation | review | referral
-#     title: "Título que um estranho entende"
-#     description: >
-#       Duas ou três frases. Qual é o problema. Sem marketing. A pessoa
-#       precisa saber, só por isso, se ela é quem pode ajudar.
-#     status: open              # open | draft | closed | expired
-#     effort: small             # small | medium | large
-#     time: "30 min"            # OBRIGATÓRIO quando status: open
-#     skills: ["skill", "skill"]
-#     response:
-#       mode: intake            # referral | intake | scheduled
-#       cta: "Contribuir"
-#     limit: 3
-#     visibility: public
-#     evidence:
-#       epic: P00E000
-#       quote: "a frase do epic que prova"
-#       library: null
+# A need states what a volunteer can do. "No time", "no money", "no owner are
+# not needs — they are the limit of the project, and they are stated elsewhere.
 
-needs: []
+needs:
+  # ---------------------------------------------------------------------
+  # The owner, verbatim: "illo precisa de um games QA. drawing is a game and
+  # needs fine tunning tests."
+  # ---------------------------------------------------------------------
+  - id: drawing-input-qa
+    type: testing
+    title: "Test drawing input the way a game tester tests controls"
+    description: >
+      Drawing is a game: the input is a pen, the levels are the tools, and the
+      edge cases are pressure spikes, palm touches, near-zero pressure, a
+      pointer that leaves the canvas mid-stroke, and a second finger that lands
+      during an active gesture. The gesture contract is still planning and the
+      pressure path is still planning, so nothing has been tested against a real
+      hand yet. Someone who tests controls for a living can write the case list
+      and run it on a tablet.
+    status: open
+    time: "uma sessão de meia hora numa mesa digitalizadora, mais o tempo de escrever a lista de casos"
+    evidence:
+      epic: P22E012
+      quote: "status: planning — 'The contract between gesture and body is written before any gesture is designed.'"
+
+  # ---------------------------------------------------------------------
+  # The battery exists and is proven by mutation. What it does not have is an
+  # outside reader who asks "what else could fail this way".
+  # ---------------------------------------------------------------------
+  - id: commit-battery-mutation-review
+    type: review
+    title: "Try to break the commit battery with a mutation nobody listed"
+    description: >
+      The illo repo has no build. The file served is the file on disk, so a
+      commit is the only moment where a version can be declared true. Fourteen
+      checks guard it, and each one was proven to fail by mutating the code it
+      protects. The list of mutations is written by the same person who wrote
+      the checks. A reviewer who has broken test suites before can add
+      mutations from outside that list, and report which check stayed green
+      when it should have gone red.
+    status: open
+    time: "uma a duas horas - ler o battery, escrever uma mutação que passe, verificar que ela falha"
+    evidence:
+      epic: P22E017
+      quote: "'Um check que não pode falhar não é um check.' — proven by mutation, all mutations authored in-project."
+
+  # ---------------------------------------------------------------------
+  # Every assertion must state whether it is fine or coarse. The rule exists;
+  # the book corpus behind it was acquired and never indexed.
+  # ---------------------------------------------------------------------
+  - id: granularity-book-index
+    type: contribution
+    title: "Index the books that define fine vs. coarse assertions"
+    description: >
+      The rule is that each property is decided as fine or coarse, one property
+      at a time, and defended — never inherited by habit. The books that make
+      that argument were downloaded for this epic and were never indexed, so the
+      rule cites them from memory. A person who reads testing literature can
+      turn the corpus into an index: which book argues granularity, in which
+      chapter, and what it says about a claim that survives a second
+      implementation of the same behaviour.
+    status: open
+    time: "duas a três sessões de indexação, conforme o tamanho do corpus"
+    evidence:
+      epic: P22E037-fine-grained-testing
+      quote: "'the books that were acquired for it and never indexed.'"

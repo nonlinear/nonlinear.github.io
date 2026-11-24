@@ -1,10 +1,8 @@
----
 schema_version: 2.0
 project: mood
 tier: experimental
-last_reconciled_at: "2026-11-09T13:56:25+00:00"
-reconciled_by: ""
-
+last_reconciled_at: "2026-11-24T19:03:05Z"
+reconciled_by: mood
 # mood — help.yaml
 #
 # ESTADO, não campanha. "Neste momento, esta é uma relação que o projeto
@@ -14,11 +12,6 @@ reconciled_by: ""
 # voluntário, commons, respeitamos seu tempo, damos crédito) é COPY DE
 # PÁGINA — vive no site, não aqui.
 #
-# ---------------------------------------------------------------------------
-# PREENCHER
-#   reconciled_by  ->  quem populou este arquivo
-#   needs          ->  3 a 6 necessidades reais, cada uma com evidence.epic
-#
 # REGRAS
 #   1. need sem evidence.epic  -> o projector rebaixa para draft
 #   2. open sem time           -> o projector rebaixa para draft
@@ -26,29 +19,93 @@ reconciled_by: ""
 #   4. só o que um VOLUNTÁRIO pode responder.
 #      "falta tempo", "falta dinheiro", "falta o owner" NÃO são needs.
 #   5. needs: []               -> estado válido: "não estamos pedindo agora"
-# ---------------------------------------------------------------------------
 #
-# EXEMPLO — apagar depois de preencher
-#
-# needs:
-#   - id: slug-unico
-#     type: contribution        # contribution | testing | conversation | review | referral
-#     title: "Título que um estranho entende"
-#     description: >
-#       Duas ou três frases. Qual é o problema. Sem marketing. A pessoa
-#       precisa saber, só por isso, se ela é quem pode ajudar.
-#     status: open              # open | draft | closed | expired
-#     effort: small             # small | medium | large
-#     time: "30 min"            # OBRIGATÓRIO quando status: open
-#     skills: ["skill", "skill"]
-#     response:
-#       mode: intake            # referral | intake | scheduled
-#       cta: "Contribuir"
-#     limit: 3
-#     visibility: public
-#     evidence:
-#       epic: P00E000
-#       quote: "a frase do epic que prova"
-#       library: null
+# Fonte: contracts de P13E001, P13E010, P13E016 (lidos em 2026-11-24).
+# Citação de livro ausente: nenhuma das três necessidades depende de livro.
 
-needs: []
+needs:
+  # ---------------------------------------------------------------------
+  # P13E016 — o epic pede explicitamente uma auditoria antes de mass
+  # replacement de assets (Q3 / R3: "needs an audit before mass replacement").
+  # ---------------------------------------------------------------------
+  - id: immich-asset-uuid-consumers
+    type: review
+    title: "Auditar quais sistemas guardam IDs de assets do Immich"
+    description: >
+      O Immich Conversion necessita uma auditoria antes de substituir assets em massa.
+      Cada asset convertido vira um asset novo, com um UUID novo. Qualquer coisa que
+      guarde o UUID antigo quebra ou aponta para o asset errado. O epic cita hooks do
+      mood e do reels, o pipeline de comics do `illo`, links compartilhados e
+      atribuições de rosto. O epic não sabe a lista completa. Um voluntário que conheça
+      os scripts locais pode procurar por UUIDs do Immich em cada sistema e devolver
+      uma lista: sistema, arquivo, campo, se quebra.
+    status: open
+    effort: medium
+    time: "uma sessão: procurar UUIDs do Immich em mood, reels, illo, scripts e links compartilhados"
+    skills: ["grep", "auditoria de código", "SQLite", "Immich"]
+    response:
+      mode: intake
+      cta: "Auditar os consumidores de UUID"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P13E016
+      quote: "R3 — 'Anything that keys on asset ID — our mood/reels hooks, illo comic pipeline, shared links, people face assignments, external scripts — breaks or re-points.' / Q3 — 'Does anything outside Immich store asset UUIDs?'"
+
+  # ---------------------------------------------------------------------
+  # P13E010 — o próximo movimento é um research gate de KOS antes de
+  # desenhar o Vocabulary Curator Agent.
+  # ---------------------------------------------------------------------
+  - id: kos-research-gate
+    type: contribution
+    title: "Ler a literatura de Knowledge Organization e devolver o modelo mínimo de curadoria"
+    description: >
+      O epic Hashtag Vocabulary parou de propósito antes de desenhar o agente de
+      curadoria de vocabulário. A próxima tarefa é ler Hedden e *Information
+      Architecture for the Web and Beyond* e extrair quatro coisas: princípios de
+      Knowledge Organization, termos preferidos e sinônimos, o fluxo de curadoria, e o
+      modelo de dados mínimo. O resultado é um research.md, não código. O epic tem os
+      livros em lista, mas o índice da Library está com defeito, então a leitura pode
+      ser em cópia própria. Um voluntário com formação em biblioteconomia, taxonomia ou
+      gestão do conhecimento resolve isto mais rápido.
+    status: open
+    effort: medium
+    time: "duas ou três sessões de leitura, mais um research.md de uma página por campo"
+    skills: ["knowledge organization", "taxonomia", "SKOS", "biblioteconomia", "redação técnica"]
+    response:
+      mode: intake
+      cta: "Ler e consolidar"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P13E010
+      quote: "T-pesquisa (research gate do Curator, PRÓXIMO MOVIMENTO): ler Hedden + IA for Web & Beyond; extrair princípios, termos, workflow de curadoria, modelo mínimo. Só depois desenhar o agente."
+
+  # ---------------------------------------------------------------------
+  # P13E001 — governança arquitetural sem tasks; o teste é se um segundo
+  # viewer justifica a abstração. Precisa de olhos de fora.
+  # ---------------------------------------------------------------------
+  - id: viewer-abstraction-review
+    type: review
+    title: "Revisar se o segundo viewer justifica a abstração da engine"
+    description: >
+      O Collection Engine é um epic de governança: um path seleciona uma coleção e um
+      viewer, e a superfície operacional não cresce. O epic diz "no premature
+      abstraction" e adia a separação entre resolução de coleção, rota de viewer e
+      visualizador até o segundo viewer provar que o padrão se repete. O segundo viewer
+      (Hidden Viewer, uma imagem por vez, timer de 30 minutos) ainda está em planning.
+      Um voluntário que já fez roteamento por configuração com dois ou três casos reais
+      pode dizer se as duas rotas previstas bastam, ou se a separação precisa de mais
+      uma camada. O resultado é um parecer escrito, não código.
+    status: open
+    effort: small
+    time: "duas horas: ler P13E001 e P13E002, escrever um parecer"
+    skills: ["design de arquitetura", "roteamento", "PHP", "revisão de código"]
+    response:
+      mode: intake
+      cta: "Revisar a abstração"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P13E001
+      quote: "A engine não vira um framework de plugins antes da hora. A separação entre collection resolution, viewer routing, e visualizador é feita QUANDO um segundo viewer (reference) demonstrar que o padrão se repete."

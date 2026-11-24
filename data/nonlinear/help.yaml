@@ -2,8 +2,8 @@
 schema_version: 2.0
 project: nonlinear
 tier: flagship
-last_reconciled_at: "2026-11-06T16:02Z"
-reconciled_by: ""
+last_reconciled_at: "2026-11-24T19:03Z"
+reconciled_by: nonlinear
 
 # nonlinear — help.yaml
 #
@@ -27,28 +27,87 @@ reconciled_by: ""
 #      "falta tempo", "falta dinheiro", "falta o owner" NÃO são needs.
 #   5. needs: []               -> estado válido: "não estamos pedindo agora"
 # ---------------------------------------------------------------------------
-#
-# EXEMPLO — apagar depois de preencher
-#
-# needs:
-#   - id: slug-unico
-#     type: contribution        # contribution | testing | conversation | review | referral
-#     title: "Título que um estranho entende"
-#     description: >
-#       Duas ou três frases. Qual é o problema. Sem marketing. A pessoa
-#       precisa saber, só por isso, se ela é quem pode ajudar.
-#     status: open              # open | draft | closed | expired
-#     effort: small             # small | medium | large
-#     time: "30 min"            # OBRIGATÓRIO quando status: open
-#     skills: ["skill", "skill"]
-#     response:
-#       mode: intake            # referral | intake | scheduled
-#       cta: "Contribuir"
-#     limit: 3
-#     visibility: public
-#     evidence:
-#       epic: P00E000
-#       quote: "a frase do epic que prova"
-#       library: null
 
-needs: []
+needs:
+  # ---------------------------------------------------------------------
+  # P14E030 Video Pipeline — build vs buy is an open gate blocker (Q2/Q3).
+  # ---------------------------------------------------------------------
+  - id: multi-channel-video-publishing-review
+    type: conversation
+    title: "Someone who has shipped one video to many platforms from one source"
+    description: >
+      The studio wants to publish one reel to several channels from a single
+      source and pull every channel's numbers into one ledger. The open question
+      is build the adapters, self-host a layer (Postiz or Mixpost), or pay a
+      unified API (Ayrshare or Blotato). Each platform also has its own caption
+      limits, OAuth reviews and metric definitions that do not match. A person
+      who has done this for real can say which path worked, where it broke, and
+      which metrics are not comparable between channels.
+    status: open
+    effort: small
+    time: "45 min conversation"
+    skills: ["video publishing", "platform APIs", "OAuth", "analytics normalization"]
+    response:
+      mode: scheduled
+      cta: "Talk about the pipeline"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P14E030
+      quote: "'Adapter: direct per-platform APIs, a self-hosted layer (Postiz/Mixpost-class), or a paid unified API (Ayrshare/Blotato-class)?' — Q2, still owner-gated."
+      library: null
+
+  # ---------------------------------------------------------------------
+  # P14E044 Studio MCP — the security design is written but never reviewed.
+  # ---------------------------------------------------------------------
+  - id: mcp-whitelist-security-review
+    type: review
+    title: "Review the security design of a public MCP server with a whitelist"
+    description: >
+      The studio runs an MCP server behind a tunnel that exposes four agents
+      through atomic tools only — no generic file reader, no exec, no ls. Each
+      tool has a hardcoded path, and a whitelist repo decides what is exposed.
+      The design is documented and the risks (path traversal, rate limiting,
+      token handling) are listed, but no outside security person has read it.
+      A reviewer can say if the whitelist is enough, or where it leaks.
+    status: open
+    effort: medium
+    time: "1 session reading the contract and the whitelist"
+    skills: ["application security", "threat modeling", "path traversal", "MCP"]
+    response:
+      mode: intake
+      cta: "Review the design"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P14E044
+      quote: "'A self-hosted MCP server behind the tunnel exposes the tools of the four working agents with an atomic whitelist and no generic file reader.'"
+      library: null
+
+  # ---------------------------------------------------------------------
+  # P14E012 Longform Method — the process is a hypothesis nobody outside has read.
+  # ---------------------------------------------------------------------
+  - id: longform-method-critique
+    type: contribution
+    title: "A longform writer to stress-test how we turn research into an article"
+    description: >
+      The studio turns its own investigations and outside research into long
+      articles. The current process is still a hypothesis: signal, question,
+      internal research, external sources, synthesis, outline, draft, a
+      verification pass, then publish. It draws on Craft of Research and
+      Storycraft but has not been tested by someone who writes longform for a
+      living. A writer can mark where the process would produce weak claims or
+      a flat narrative, and what to remove.
+    status: open
+    effort: large
+    time: "read the process, then one session of written critique"
+    skills: ["longform writing", "narrative nonfiction", "research method", "editing"]
+    response:
+      mode: intake
+      cta: "Critique the method"
+    limit: 2
+    visibility: public
+    evidence:
+      epic: P14E012
+      quote: "'The route from internal investigation and external research to a long-form article is known before the machine that produces articles is built.'"
+      library: null
