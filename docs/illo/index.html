@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Illo — Nonlinear</title>
@@ -39,18 +39,20 @@
 
 
 <section class="help" aria-label="Help needed illo">
-  <h2>Help <small>0 needs</small></h2>
+  <h2>Help <small>3 needs</small></h2>
 
   <table class="help-table">
     <thead><tr><th>id</th><th>status</th><th>title</th></tr></thead>
     <tbody>
       
+      <tr><td><code>drawing-input-qa</code></td><td>open</td><td>Test drawing input the way a game tester tests controls</td></tr>
+      
+      <tr><td><code>commit-battery-mutation-review</code></td><td>open</td><td>Try to break the commit battery with a mutation nobody listed</td></tr>
+      
+      <tr><td><code>granularity-book-index</code></td><td>open</td><td>Index the books that define fine vs. coarse assertions</td></tr>
+      
     </tbody>
   </table>
-
-  
-  <p class="help-empty">Not asking for help right now.</p>
-  
 </section>
 
 
@@ -92,6 +94,10 @@
           <strong>Verification gate commit</strong><sup class="roadmap-id">P22E021</sup><span class="roadmap-goal"> — Every commit states what was verified and what was not, and the statement is true. The battery is measured before it is extended: a check that cannot fail is removed or fixed, never trusted. The gate runs on the commit, because there is no publish — editing is publishing, and the commit is the only moment where &#34;this version is the true one&#34; can be said.</span>
         </li>
         
+        <li>
+          <strong>Edge erase</strong><sup class="roadmap-id">P22E022</sup><span class="roadmap-goal"> — The owner decides WHICH line dies, and the app finishes the job. Erasing is not subtracting pixels from a stroke: it is deciding that a line, from the point of the gesture outward, no longer exists — up to the edge where another line takes over, or to the end where nothing does.</span>
+        </li>
+        
       </ul>
     
   </div>
@@ -112,7 +118,7 @@
         </li>
         
         <li>
-          <strong>Line Or Brush</strong><sup class="roadmap-id">P22E010</sup><span class="roadmap-goal"> — The drawing decides whether a stroke is a line, whose identity is the path, or a brush, whose identity is the stamp. Owner&#39;s thesis (2026-10-29, verbatim): &#34;line is for brush like text is for font. that&#39;s it.&#34; The path is the string; the brush is the renderer. What the file saves, what erase-to-intersection may assume, what a brush swap re-renders and what one commit per second costs in bytes all follow from that analogy.</span>
+          <strong>Line Or Brush</strong><sup class="roadmap-id">P22E010</sup><span class="roadmap-goal"> — The drawing decides whether a stroke is a line, whose identity is the path, or a brush, whose identity is the stamp. What the file saves, what erase-to-intersection may assume, what a brush swap re-renders and what one commit per second costs in bytes all follow from that decision.</span>
         </li>
         
         <li>
@@ -148,27 +154,31 @@
         </li>
         
         <li>
-          <strong>O illo é</strong><sup class="roadmap-id">P22E026</sup><span class="roadmap-goal"> — Fixar o critério de aceitação de recursos do .illo — &#34;o browser roda, então o .illo aceita&#34; — e fixar a consequência dele: o .illo é uma PROJEÇÃO, não um documento portátil. O portable/export é um alvo futuro e derivado. O critério de comunidade (parque, real time ou across time) é o que justifica o browser, e portanto é o que governa a arquitetura.</span>
+          <strong>O illo é</strong><sup class="roadmap-id">P22E026</sup><span class="roadmap-goal"> — TBD</span>
         </li>
         
         <li>
-          <strong>Manifestação fiel o</strong><sup class="roadmap-id">P22E027</sup><span class="roadmap-goal"> — Nomear a qualidade, escrever o contrato que a sustenta, e deixá-la testável. A qualidade é **reprodução fiel** (*faithful reproduction*): dado o mesmo `.illo`, o mesmo renderer e o mesmo ambiente, qualquer parte reconstitui bit-a-bit a mesma imagem — depois de 3 meses, 2 anos ou 10 anos. O teste de MVP é o *freeze check*: congelar a saída de hoje e provar que amanhã ela ainda reproduz.</span>
+          <strong>Manifestação fiel o</strong><sup class="roadmap-id">P22E027</sup><span class="roadmap-goal"> — O nome exato, na literatura que já existe e é citável: **reprodução reproduzível / reprodução fiel** — em inglês, *reproducible* (ou *deterministic*) *reproduction*. A definição da comunidade de *reproducible builds*, verbatim:</span>
         </li>
         
         <li>
-          <strong>O que nós</strong><sup class="roadmap-id">P22E028</sup><span class="roadmap-goal"> — Nomear o que o illo É, em três camadas (value → protocolo → invariantes), e — o item novo e operacional — desenhar o único teste que a paranoia não substitui: **este commit toca um invariante?** Não é vigilância permanente. É classificação obrigatória, para que &#34;toca o invariante&#34; seja uma resposta, não uma suspeita.</span>
+          <strong>O que nós</strong><sup class="roadmap-id">P22E028</sup><span class="roadmap-goal"> — TBD</span>
         </li>
         
         <li>
-          <strong>Community base o</strong><sup class="roadmap-id">P22E030</sup><span class="roadmap-goal"> — Separar três coisas que vinham juntas e não são a mesma: **a base** (quem existe), **o parque** (onde se encontra) e **a divulgação** (como alguém fica sabendo). O pedido do owner é sobre a terceira, mas ela depende da primeira. E o argumento novo — **&#34;illo is a protocol&#34;** — é o que torna a divulgação possível sem virar marketing.</span>
+          <strong>Community base o</strong><sup class="roadmap-id">P22E030</sup><span class="roadmap-goal"> — TBD</span>
         </li>
         
         <li>
-          <strong>notas no site</strong><sup class="roadmap-id">P22E034</sup><span class="roadmap-goal"> — Publicar os epics como páginas do site — não como dump de markdown, mas como **uma coisa que quem chega consegue ler**. O acesso é pelo **tool box**, não pelo repo. As notas existem para fazer alguém **sair de casa e ir desenhar**, então a régua de &#34;bonito e interessante&#34; não é estética: é **o que faz a pessoa desenhar amanhã**.</span>
+          <strong>notas no site</strong><sup class="roadmap-id">P22E034</sup><span class="roadmap-goal"> — TBD</span>
         </li>
         
         <li>
-          <strong>Locale no commit</strong><sup class="roadmap-id">P22E036</sup><span class="roadmap-goal"> — Responder **como** o lugar entra num commit sem virar parâmetro, sem virar GPS cru, e sem depender de um servidor que ainda não existe. A resposta curta: **trailer no commit**. O resto deste contrato é por que os outros dois caminhos reprovam.</span>
+          <strong>Locale no commit</strong><sup class="roadmap-id">P22E036</sup><span class="roadmap-goal"> — TBD</span>
+        </li>
+        
+        <li>
+          <strong>Granularity Per Property</strong><sup class="roadmap-id">P22E037</sup><span class="roadmap-goal"> — Every assertion gets an explicit granularity: FINE (the property holds over the construction space) or COARSE (the rendered state is the thing being asserted). The choice is stated and defended per property, never inherited by habit. The second deliverable is an article about granularity, drawn from the books that were acquired for it and never indexed.</span>
         </li>
         
       </ul>

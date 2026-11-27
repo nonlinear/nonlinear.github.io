@@ -2,18 +2,20 @@
 # project: nonlinear
 # source: epics/  (epics são a fonte de verdade; este arquivo é índice derivado)
 # projector: roadmap-projector v2.1
+# schema_version: 9
+# parity_version: 3.11
 # NOTA: NÃO editar manualmente — o Parity regenera a partir dos epics. Git registra delta.
 epics:
   - id: "P14E001"
     kind: project
     title: "Studio Positioning"
     goal: "The studio's positioning, audience, tone of voice and personas are one coherent statement. The branding exercise and the audience research converge into a single set of audiences, and those audiences are the deliverable: every product page and every piece of writing addresses one of them by name."
-    status: active
+    status: archived
   - id: "P14E002"
     kind: project
     title: "Living Portfolio"
     goal: "The studio site is a living portfolio: a permalink per flagship project and a section of articles, both fed by the progress of the agents. The two layers are one Hugo site, and the foundation for storytelling is laid before the first article is written."
-    status: active
+    status: done
   - id: "P14E003"
     kind: project
     title: "Style System"
@@ -38,17 +40,17 @@ epics:
     kind: project
     title: "Site Design"
     goal: "The visual direction of the site is decided by experiment: layout, typography and color are tried as prototypes and compared, with the question of what the studio is trying to say driving each attempt. The design system emerges from those comparisons, not from a static moodboard."
-    status: planning
+    status: archived
   - id: "P14E008"
     kind: project
     title: "Frontend Convergence"
     goal: "One horizontal agent keeps the tools that guarantee convergence of the front end: visual, textual and routing. From one shared library it serves components to every project that has a front end, each as a theme of the same base. It is responsible for convergence, not for ownership."
-    status: active
+    status: archived
   - id: "P14E009"
     kind: project
     title: "Root Rebuild"
     goal: "The root site is emptied and rebuilt on solid foundations while the personal path stays up as a fallback. When the new root is ready the redirect is removed and the rebuild becomes official."
-    status: active
+    status: archived
   - id: "P14E010"
     kind: project
     title: "Markdown Decks"
@@ -58,7 +60,7 @@ epics:
     kind: project
     title: "Library Client"
     goal: "The studio is registered as the first external client of the pattern library: the boundary of responsibility, the versioning contract, and the hygiene mechanisms between library and client are written down. A client is a client, not an informal consumer."
-    status: active
+    status: done
   - id: "P14E012"
     kind: project
     title: "Longform Method"
@@ -88,7 +90,7 @@ epics:
     kind: project
     title: "Web Analytics"
     goal: "The studio's sites answer questions about their own traffic from a self-hosted analytics system, with no third-party script and no data leaving the infrastructure. Every site reports to the same instance."
-    status: active
+    status: backlog
   - id: "P14E018"
     kind: project
     title: "Epistemic Arsenal"
@@ -163,12 +165,12 @@ epics:
     kind: project
     title: "Domain Registry"
     goal: "One place holds the domains that are ours with expiry and state, and the candidates under consideration with their real price. A domain is a long-term promise, and the inventory exists so no purchase happens without seeing what is already paid for and until when."
-    status: active
+    status: done
   - id: "P14E033"
     kind: project
     title: "Community Hubs"
     goal: "Each product has a hub where enthusiasts help each other, the owner appears occasionally, and a sanitized local agent answers only about that product within a per-user limit. Questions and suggestions become data that feed the roadmap, and the hub is the call to action on the product page."
-    status: active
+    status: backlog
   - id: "P14E034"
     kind: project
     title: "Mastodon server — nonlinearstudio.social"
@@ -183,17 +185,17 @@ epics:
     kind: project
     title: "Hugo Skill"
     goal: "The Hugo skill lands as a committed, validated artifact: the level protocol, the advanced template reference, diagrams and the typography protocol are absorbed into one skill. The epic is reconciled with the canonical layout so the skill and the repo agree."
-    status: planning
+    status: done
   - id: "P14E037"
     kind: project
     title: "Live Roadmap"
     goal: "Every portfolio project's roadmap is a live surface on the site: the publication skill reads the roadmap file, exports it to a fixed contract, and the portfolio layout renders two columns with the latest state. No manual pass is needed to keep it current."
-    status: active
+    status: done
   - id: "P14E038"
     kind: project
     title: "Help Needed Scheduling"
     goal: "Every product publishes its real needs for help, so any person can share one specific need through a link, or schedule a conversation about it, without losing the product context that makes the need understandable."
-    status: active
+    status: planning
   - id: "P14E039"
     kind: project
     title: "Marketing Tooling"
@@ -203,12 +205,12 @@ epics:
     kind: project
     title: "DNS Cleanup"
     goal: "Every DNS record that is unauthorized or dead is removed without interrupting a live service: the wildcard goes, orphaned routes are cleaned, and each removal carries per-layer evidence and a path back. What remains is a zone where every record has an owner."
-    status: active
+    status: done
   - id: "P14E041"
     kind: project
     title: "Distribution Registry"
     goal: "A public registry of products reads the latest content of each one and explains to a user the best way to install, customize, compare and upgrade it, inside the context of the machine that governs it. The product comes first and the technology after."
-    status: active
+    status: backlog
   - id: "P14E042"
     kind: project
     title: "Domain: nonlinear.art acquisition + email"
@@ -218,7 +220,7 @@ epics:
     kind: project
     title: "Domain Migration"
     goal: "The studio domain becomes canonical for the studio and its services, and the personal site moves to the root of the personal domain. The move is additive and interrupts no existing client."
-    status: active
+    status: done
   - id: "P14E044"
     kind: project
     title: "Studio MCP"
@@ -233,7 +235,7 @@ epics:
     kind: project
     title: "Toolbox Allowlist"
     goal: "Reports from the toolbox enter the allowlist automatically once they meet the value and technical criteria, and the criteria are written so a report can be judged before it arrives. Nothing enters the allowlist by hand."
-    status: active
+    status: backlog
   - id: "P14E047"
     kind: project
     title: "Email Sovereignty"
@@ -243,61 +245,78 @@ epics:
     kind: project
     title: "Credentials Durability"
     goal: "Every credential the studio depends on survives without human renewal inside the window of the work it enables. Each one declares its renewal period in a manifest, the heartbeat probes it and reports state without prompting anyone, and no credential enters service while it fails the durability rule. Re-auth requests stop arriving as interruptions because expiry is known in advance and a durable path exists before the old one dies."
-    status: active
+    status: backlog
   - id: "P14E049"
     kind: project
     title: "Public Runtime Leak"
     goal: "Published agent repositories carry documents only, never operational runtime. The publish pipeline fails loudly when a path it must remove is absent, so a silent success can no longer stand in for a real sanitisation. Every published repository is certified by reading the remote tree, not by trusting an exit code, and no agent memory, session log or workspace state is reachable without authentication from the public org."
-    status: active
+    status: backlog
   - id: "P14E050"
     kind: project
     title: "Mail archive migration"
     goal: "Answer the owner's question on whether a Gmail takeout can be cut by date (2026 onward, then 2025, then 2024, each with a measured size) or migrated without attachments that stay referenced in the backup, and produce an honest recommended plan before any migration runs."
-    status: unknown
-    reason: status_nao_canonico
+    status: done
   - id: "P14E051"
     kind: project
     title: "Cal.com + meet.nonlinearstudio.com"
     goal: "Stand up self-hosted Cal.com with Fastmail calendar (CalDAV) and the company Outlook calendar connected, and serve it at meet.nonlinearstudio.com. Determine whether single-use rotating booking links are feasible and how."
-    status: unknown
-    reason: status_nao_canonico
+    status: archived
   - id: "P14E052"
     kind: project
     title: "Promotion (portfolio and beyond)"
     goal: "Own promotion as a capability: the rules of what gets published, where, in what form, and what the analytics of top-performing short-form video actually say. Illo stays illo. This epic does not create a new agent and does not touch illo's epics."
-    status: unknown
-    reason: status_nao_canonico
+    status: backlog
+  - id: "P14E054"
+    kind: project
+    title: "No Silent Fixes"
+    goal: "A single sentence an agent can act on, plus the annotation form that carries it, so that \"I found a problem\" produces a warning and a question rather than an unannounced rewrite. It must be short enough to be remembered and precise enough that obeying it does not require judgement about when it applies."
+    status: planning
+  - id: "P14E055"
+    kind: project
+    title: "Standalone Title"
+    goal: "Remove 'title_rest' from the roadmap projector and from the epic frontmatter convention, so a single 'title' field is complete on its own. A title that does not fit the voice rule is rewritten, not split across two keys."
+    status: planning
+  - id: "P14E056"
+    kind: project
+    title: "The eraser that decides at crossings"
+    goal: "A working eraser counts crossings; a working drawing app refuses to remember where a line came from. The article explains why the second is what makes the first cheap."
+    status: backlog
+  - id: "P14E057"
+    kind: project
+    title: "Know Someone Share"
+    goal: "Make a help need shareable as a position: the reader who receives the link lands on the page with that one need already highlighted, so a personal recommendation arrives as a targeted request instead of a homepage. Two CTAs, one shared primitive: a share layer (device share sheet, or a local fallback), a position variable carried in the URL, a class projected from it, and a highlight that the receiver sees before they have to read anything."
+    status: planning
   - id: "e005_20260630"
     kind: project
     title: "Buyer agent"
     goal: "Automação para compra e venda de produtos (price watching, eBay, marketplaces)"
-    status: done
-  - id: "nonlinear_20260630-configuration"
-    kind: project
-    title: "Configuration"
-    goal: "Criar SSOT do ecossistema de MCPs, skills e ferramentas do agente nonlinear — quem tem acesso a o quê, o que funciona, o que falta, e por quê."
-    status: done
-  - id: "e027_20260630"
-    kind: project
-    title: "Design Strategy"
-    goal: "AI agent architecture and design strategy consolidation from talk sessions"
-    status: done
-  - id: "e026_20260630"
-    kind: project
-    title: "Self-Promotion & Digital Identity"
-    goal: "Research-driven personal branding strategy (positioning, narrative, content tactics, income streams)"
     status: done
   - id: "e012_20260630"
     kind: project
     title: "Simplify Skills System"
     goal: "Move all skills to workspace, remove symlinks, reduce infrastructure overhead from 3 steps to 1 step"
     status: done
+  - id: "e026_20260630"
+    kind: project
+    title: "Self-Promotion & Digital Identity"
+    goal: "Research-driven personal branding strategy (positioning, narrative, content tactics, income streams)"
+    status: done
+  - id: "e027_20260630"
+    kind: project
+    title: "Design Strategy"
+    goal: "AI agent architecture and design strategy consolidation from talk sessions"
+    status: done
+  - id: "nonlinear_20260630-configuration"
+    kind: project
+    title: "Configuration"
+    goal: "Criar SSOT do ecossistema de MCPs, skills e ferramentas do agente nonlinear — quem tem acesso a o quê, o que funciona, o que falta, e por quê."
+    status: done
 # --- help-projector managed begin ---
 help_open:
   []
 latest:
-  id: "P14E052"
-  title: "Promotion (portfolio and beyond)"
+  id: "P14E017"
+  title: "Web Analytics"
   kind: "project"
-  date: "2026-10-31T01:09:57+00:00"
+  date: "2026-11-22T17:05:09+00:00"
 # --- help-projector managed end ---

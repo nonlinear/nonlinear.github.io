@@ -2,6 +2,8 @@
 # project: mood
 # source: epics/  (epics são a fonte de verdade; este arquivo é índice derivado)
 # projector: roadmap-projector v2.1
+# schema_version: 9
+# parity_version: 3.11
 # NOTA: NÃO editar manualmente — o Parity regenera a partir dos epics. Git registra delta.
 epics:
   - id: "P13E001"
@@ -89,32 +91,32 @@ epics:
     title: "Parity Gap — migração protocol v3.1 (PT→EN + anti-redundância)"
     goal: "Hardening of the parity protocol v3.1 (anti-redundancy: one source of truth per subject, no repetition) plus the Portuguese-to-English migration of the three active mood epics, so their records match the current protocol."
     status: backlog
-  - id: "e007_20260515"
-    kind: project
-    title: "Infra path drift after pulse migration"
-    goal: "Migrated from old backstage (E007)"
-    status: done
   - id: "e001_20260422"
     kind: project
     title: "Initial Setup"
     goal: "Launch `mood.nonlinear.nyc` with:"
-    status: done
-  - id: "mood-public-gallery_20260713"
-    kind: project
-    title: "Mood — Public Gallery"
-    goal: "mood.nonlinear.nyc acessível publicamente, servido do Mac Studio sem expor IP ou abrir portas, com recuperação automática e código aberto em github.com/nonlinear/mood."
     status: done
   - id: "e003_20260422"
     kind: project
     title: "Public Connection & Traffic Management"
     goal: "Set up secure, performant public access to the inspiration gallery with proper traffic management and monitoring."
     status: done
+  - id: "e007_20260515"
+    kind: project
+    title: "Infra path drift after pulse migration"
+    goal: "Migrated from old backstage (E007)"
+    status: done
+  - id: "mood-public-gallery_20260713"
+    kind: project
+    title: "Mood — Public Gallery"
+    goal: "mood.nonlinear.nyc acessível publicamente, servido do Mac Studio sem expor IP ou abrir portas, com recuperação automática e código aberto em github.com/nonlinear/mood."
+    status: done
 # --- help-projector managed begin ---
 help_open:
   []
 latest:
-  id: "P13E004"
-  title: "Reels Index"
+  id: "P13E009"
+  title: "Tool Audit"
   kind: "project"
-  date: "2026-11-04T19:10:41+00:00"
+  date: "2026-11-22T18:58:29+00:00"
 # --- help-projector managed end ---
