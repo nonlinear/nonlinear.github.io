@@ -22,4 +22,22 @@
   <p class="lede">This project has no public page. Tier: <code>{{ $tier | default "none" }}</code>.</p>
 {{ end }}
 </article>
+
+{{/* timeago.js — ONLY on product pages (flagship/experimental). Nothing else on
+     the site prints a relative date, so loading it in baseof would ship ~2kb to
+     every page that never uses it.
+
+     Division of labour (owner, 2026-11-27): "o build põe o absolute date e o JS
+     hijacks and substitutes por relative, no load time." Hugo publishes the ISO
+     timestamp; the browser computes the age against TODAY. Build-day arithmetic
+     would be wrong the day after the build.
+
+     `render()` walks every <time datetime> and fills it. `minInterval: 60` keeps
+     a long-open tab honest ("3 days ago" becomes "4 days ago" without a reload). */}}
+{{ if or (eq $tier "flagship") (eq $tier "experimental") }}
+<script type="module">
+  import { render } from 'https://cdn.jsdelivr.net/npm/timeago.js@4/dist/timeago.min.js';
+  render(document.querySelectorAll('time[datetime]'), 'en_US', { minInterval: 60 });
+</script>
+{{ end }}
 {{ end }}
