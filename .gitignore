@@ -3,3 +3,4 @@ vendor/
 .hugo_build.cache
 *.log
 .DS_Store.agent-sync-state.json
+.stfolder/
