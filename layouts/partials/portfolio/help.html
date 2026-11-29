@@ -3,27 +3,36 @@
    agents/<project>/about/help.yaml by site-publish.py.
 
    Fields are exact: needs[].id, needs[].status, needs[].title.
-   A need without title prints its id — the source decides, not the template. */ -}}
+   A need without title prints its id — the source decides, not the template.
 
-{{ $p := .project }}
-{{ $hp := index (index site.Data $p) "help" }}
+   PROJECT NAME. `.File.ContentBaseName` returns "librarian" for
+   content/librarian/index.md — the folder name IS the project name.
+   (`.project` does not exist on a page; `.Section` is empty for page bundles.)
+
+   ZERO NEEDS. Owner, 2026-11-24: "se o produto tem 0 help, nem apresenta o
+   template na página." The partial renders NOTHING — no heading, no empty-state
+   sentence. A section announcing zero needs is still a section asking. */ -}}
+
+{{ $p := .File.ContentBaseName }}
+{{ $hp := index (index hugo.Data $p) "help" }}
 
 {{ if not $hp }}
   {{ warnf "help: no data/%s/help.yaml — run site-publish.py --project %s" $p $p }}
 {{ else if not $hp.needs }}
-  {{- /* Owner, 2026-11-24: "se o produto tem 0 help, nem apresenta o template
-     na página. mas deveria." — so the template renders NOTHING, and the fix is
-     upstream in agents/<x>/about/help.yaml, not here. No heading, no empty
-     state sentence: a section announcing zero needs is still a section asking. */ -}}
+  {{- /* intentional: zero needs → no section at all */ -}}
 {{ else }}
 <section class="help" aria-label="Help needed {{ $p }}">
-  <h2>Help <small>{{ len ($hp.needs | default slice) }} needs</small></h2>
+  <h2>Help <small>{{ len $hp.needs }} needs</small></h2>
 
   <table class="help-table">
     <thead><tr><th>id</th><th>status</th><th>title</th></tr></thead>
     <tbody>
       {{ range $hp.needs }}
-      <tr><td><code>{{ .id }}</code></td><td>{{ .status }}</td><td>{{ .title }}</td></tr>
+      <tr>
+        <td><code>{{ .id }}</code></td>
+        <td>{{ with .status }}{{ . }}{{ else }}open{{ end }}</td>
+        <td>{{ with .title }}{{ . }}{{ else }}<code>{{ .id }}</code>{{ end }}</td>
+      </tr>
       {{ end }}
     </tbody>
   </table>

@@ -3,7 +3,9 @@
     <body>
 
         <main class="container">
+                        {{ partial "portfolio/help.html" . }}
                         {{ .Content }}
+                        {{ partial "portfolio/roadmap.html" . }}
                         
               
         </main>

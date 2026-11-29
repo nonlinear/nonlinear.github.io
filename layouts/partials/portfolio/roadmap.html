@@ -29,8 +29,8 @@
    without a rebuild. Build-time humanization would go stale, so the partial
    emits <time datetime> and nothing else. */ -}}
 
-{{ $p := .project }}
-{{ $rm := index (index site.Data $p) "roadmap" }}
+{{ $p := .File.ContentBaseName }}
+{{ $rm := index (index hugo.Data $p) "roadmap" }}
 
 {{ if not $rm }}
   {{ warnf "roadmap: no data/%s/roadmap.yaml — run site-publish.py --project %s" $p $p }}
