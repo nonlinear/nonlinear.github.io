@@ -90,19 +90,7 @@ instruction, so the two never read as one thing.
 
 ## Notes
 
-{{< alert note >}}
-The index is rebuilt on write. A search during a rebuild returns the previous
-index, not a partial one.
-{{< /alert >}}
 
-{{< alert tip >}}
-Ask in the language of the book, not the language of the question.
-{{< /alert >}}
-
-{{< alert warning >}}
-A high score on a short passage is weaker evidence than a middling score on a
-long one. Length is not noise.
-{{< /alert >}}
 
 ## Status
 
