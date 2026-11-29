@@ -1,1 +1,16 @@
-{{ partial "single.html" . }}
+{{ partial "html.html" . }}
+    {{ partial "head.html" . }}
+    <body>
+
+        <main class="container">
+                        {{ .Content }}
+              
+        </main>
+
+
+
+      {{ partial "scripts.html" . }}
+    </body>
+
+
+</html>

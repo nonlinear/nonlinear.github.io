@@ -7,7 +7,7 @@
     "
 >
 
-    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <head>
   
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -29,7 +29,7 @@
 
   
   
-  <link rel="stylesheet" href="/css/main.6a3562554fabcadc94eb908f046e666e1df7553f731f66fb79ff0bba2c8b5f3f.css" />
+  <link rel="stylesheet" href="/css/main.8e8c7540cbd889d48f348c2b1d9bb705a160354ee58e4ead135876eeee56a4ef.css" />
 
   
 
@@ -67,7 +67,7 @@
     
     
   
-  <meta property="og:image" content="http://localhost:1313/images/covers/live.jpg" />
+  <meta property="og:image" content="https://nonlinearstudio.org/images/covers/live.jpg" />
   <meta property="og:description" content="Design-Engineer with motion in the bones. Visual brain, animator&#39;s eye." />
 
   
@@ -104,10 +104,6 @@
     <body>
 
         <main class="container">
-
-                <a href="javascript:void(0)" class="mice credits-open"></a>
-            <article class="content">
-                    
                         <p>In the same way that a well-designed object reveals how it wants to be held,
 this product reveals how it wants to be used before anyone reads a word. That is
 the whole ambition: cognition that shows itself in the surface.</p>
@@ -128,125 +124,11 @@ where it goes back out into the same world that produced it.</p>
 <p>Working, with the usual caveats. Nothing here asks for attention it has not
 earned, and nothing claims to be finished.</p>
 
-                    
-                    <a href="javascript:void(0)" class="curtain-credits credits-close"></a>
-            </article>
-            <aside id="credits">
-  <a href="javascript:void(0)" class="mice credits-close"></a>
-  <div id="qrdisplay"></div>
-  <h2>Kin</h2>
-  <p class="date">
-    
-      
-    
-    
-    
-      TB 1 months ago
-    
-  </p>
-    <div class="description">Design-Engineer with motion in the bones. Visual brain, animator&rsquo;s eye.</div>
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    <section class="tags">
-      
-    </section>
-    <section class="references">
-      
-    </section>
-
-
-    <section class="share">
-      <a href="javascript:void(0)" id="share">
-        Share this page</a>
-        
-        <a href="http://localhost:1313/">
-          About nonlinear
-        </a>
-      </section>
-    </div>
-
-
-  </div>
-  <script src="http://localhost:1313/js/global/qrcode.min.js"></script>
-<script>
-    var qrcode = new QRCode(document.getElementById("qrdisplay"), {
-        text: "http:\/\/localhost:1313\/kin\/",
-        width: 100,
-        height: 100,
-        colorDark: "#000000",
-        colorLight: "#ffffcc",
-        correctLevel: QRCode.CorrectLevel.H,
-    });
-</script>
-
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const container = document.querySelector("main.container");
-
-      document.querySelectorAll(".credits-open").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          container.classList.add("open-credits");
-        });
-      });
-
-      document.querySelectorAll(".credits-close").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          container.classList.remove("open-credits");
-        });
-      });
-    });
-  </script>
-  <script>
-    if (navigator.share) {
-      document.getElementById("share").style.display = "block";
-      document.getElementById("share").addEventListener("click", async () => {
-        try {
-          await navigator.share({
-            title: document.title,
-            text: "Check this out!",
-            url: window.location.href,
-          });
-        } catch (err) {
-          console.error("Error sharing:", err);
-        }
-      });
-    }
-  </script>
-</aside>
-
+                        
+              
         </main>
 
 
-
-      <script>
-          document.addEventListener("DOMContentLoaded", () => {
-              const isMobile = /iPhone|iPad|iPod|Android/i.test(
-                  navigator.userAgent,
-              );
-
-              if (isMobile) {
-                  setTimeout(() => {
-                      window.scrollTo(0, 1);
-                  }, 100);
-              }
-          });
-      </script>
 
       
 
@@ -274,8 +156,8 @@ earned, and nothing claims to be finished.</p>
 
 
 
-  <script src="http://localhost:1313/js/global/popper.min.js"></script>
-  <script src="http://localhost:1313/js/global/tippy-bundle.umd.min.js"></script>
+  <script src="https://nonlinearstudio.org/js/global/popper.min.js"></script>
+  <script src="https://nonlinearstudio.org/js/global/tippy-bundle.umd.min.js"></script>
 
 
 
@@ -285,4 +167,3 @@ earned, and nothing claims to be finished.</p>
 
 
 </html>
-

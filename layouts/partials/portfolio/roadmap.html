@@ -1,0 +1,113 @@
+{{- /* PORTFOLIO/ROADMAP — three status lists driven by data.
+   Source: data/<project>/roadmap.yaml, copied verbatim from
+   agents/<project>/about/roadmap.yaml by site-publish.py.
+
+   Owner, 2026-11-27: the done column is UNLOCKED. The prohibition that lived
+   here ("do NOT add a done column: roadmap.yaml does not project a completion
+   timestamp") was correct while the data lacked a timestamp. Backstage now
+   projects `since` per epic, so the condition that justified the ban is gone.
+
+   CUTOUT — done grows forever, so it is capped at 10. Three-tier degradation
+   (owner, 2026-11-27: "precisamos de um failsafe e se não tiver dates? como
+   fica o cutout? não podemos colocar todos... se done não tiver dates, so done
+   tem cutout, mostre silenciosamente 10 randomicos. foda-se. pelo menos não
+   quebra o layout"):
+
+     1. some done lack `since` → sort the dated ones by date desc, take 10;
+        if fewer than 10 dated exist, top up with undated ones. Mixed order
+        is corrected at build next time the contracts get dates.
+     2. no done has `since`    → take 10 ARBITRARY. Deliberately silent: no
+        error, no warning, no badge. The layout holds; the ordering may be
+        wrong and nobody is lied to about it.
+     3. 10 or fewer done       → show them all, no "and more" line.
+
+   The reader never sees "and more: N total" computed from a truncated set —
+   N is counted from the FULL done list, before the cut.
+
+   `since` is emitted raw (ISO). The humanized age is the CLIENT's job, via
+   timeago.js: an epic done 6 days ago must read "7 days ago" tomorrow
+   without a rebuild. Build-time humanization would go stale, so the partial
+   emits <time datetime> and nothing else. */ -}}
+
+{{ $p := .project }}
+{{ $rm := index (index site.Data $p) "roadmap" }}
+
+{{ if not $rm }}
+  {{ warnf "roadmap: no data/%s/roadmap.yaml — run site-publish.py --project %s" $p $p }}
+{{ else }}
+<section class="roadmap" aria-label="Roadmap {{ $p }}">
+  {{ $cols := slice
+       (dict "key" "active"   "title" "Currently working" "sub" "Active epics"   "limit" 0)
+       (dict "key" "planning" "title" "Coming soon"       "sub" "Planning epics" "limit" 0)
+       (dict "key" "done"     "title" "Recently done"     "sub" "Done epics"     "limit" 10) }}
+
+  {{ range $cols }}
+    {{ $key := .key }}
+    {{ $limit := .limit }}
+    {{ $all := where $rm.epics "status" $key }}
+    {{ $total := len $all }}
+
+    {{/* ── CUT: done only. active/planning are bounded by the work itself. ── */}}
+    {{ $items := $all }}
+    {{/* the heading is a CLAIM about the data, so it follows the data: printing
+        "Recently done" above 10 arbitrary epics would be a lie the layout tells. */}}
+    {{ $colTitle := .title }}
+    {{ $hasRealOrder := false }}
+    {{ if and (eq $key "done") (gt $total $limit) }}
+      {{ $dated := where $all "since" "!=" nil }}
+      {{ $hasRealOrder = gt (len $dated) 0 }}
+
+      {{ if $hasRealOrder }}
+        {{/* tier 1: prefer real chronology; top up if fewer than limit dated */}}
+        {{ $sorted := sort $dated "since" "desc" }}
+        {{ $items = first $limit $sorted }}
+        {{ if lt (len $items) $limit }}
+          {{ $undated := where $all "since" nil }}
+          {{ $items = $items | append (first (sub $limit (len $items)) $undated) }}
+        {{ end }}
+      {{ else }}
+        {{/* tier 2: no dates anywhere — 10 arbitrary, and the heading SAYS SO.
+            "Random done epics" is honest; "Recently done" would not be. */}}
+        {{ $items = first $limit $all }}
+        {{ $colTitle = "Random done epics" }}
+      {{ end }}
+    {{ end }}
+
+  <div class="roadmap-col roadmap-col--{{ $key }}">
+    <h3 class="roadmap-h">
+      {{ $colTitle }}<span class="roadmap-sub">{{ .sub }}</span>
+    </h3>
+
+    {{ with $items }}
+      <ul class="roadmap-list roadmap-list--{{ $key }}">
+        {{ range . }}
+        <li class="roadmap-item">
+          <button type="button"
+                  class="btn btn-sm rounded-pill roadmap-pill"
+                  data-bs-toggle="popover"
+                  data-bs-trigger="hover focus"
+                  data-bs-placement="top"
+                  data-bs-html="true"
+                  data-bs-title="{{ .title }}"
+                  data-bs-content="{{ with .goal }}<strong>{{ . }}</strong><br>{{ end }}<code>{{ .id }}</code>">
+            {{ .title }}
+          </button>
+          {{/* Build emits the ABSOLUTE date as text and in the attribute. The
+               client (timeago.js) rewrites textContent at load — so the age is
+               computed against TODAY, not against build day. If the script never
+               runs, the reader still sees a real date instead of an empty node. */}}
+          {{ with .since }}<time class="roadmap-age" datetime="{{ . }}">{{ . | time.Format "2006-01-02" }}</time>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+      {{/* N comes from $total (full list), never from the cut */}}
+      {{ if and (eq $key "done") (gt $total $limit) }}
+      <p class="roadmap-more">and more: {{ $total }} done epics total</p>
+      {{ end }}
+    {{ else }}
+      <p class="roadmap-empty">{{ if eq $key "active" }}Nothing active.{{ else if eq $key "planning" }}Nothing planned.{{ else }}Nothing done yet.{{ end }}</p>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}

@@ -5,6 +5,19 @@ publishDir = "docs"
 disableKinds = ["sitemap", "rss", "taxonomy", "term"]
 disableHugoGeneratorInject = true
 
+# Dev server — NOTE: Hugo does NOT read [server] from this file (verified on
+# v0.163.2: `hugo config` omits it, boot still says "Fast Render Mode").
+# These keys are documented and harmless but IGNORED. The only thing that works
+# is the flag on the command line — see script/dev.sh or the alias below:
+#   hugo server -D --disableFastRender --poll 200ms
+# Fast Render updates only the visible page and swallows errors. Polling is
+# needed because the repo lives inside Syncthing (temp+rename defeats FSEvents).
+[server]
+  disableFastRender = true
+  poll = "200ms"
+  buildDrafts = true
+  buildFuture = true
+
 # TODO(copy): hardcoded for now, duplicated from branding-exercise.
 #   Future: wire through ONE source of truth (see RESEARCH-doc-site-feedback-loop.md, P2).
 #   "nome do site, descricao do site, hardcoded, duplicada. futuro, a gente fala
