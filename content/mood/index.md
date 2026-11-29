@@ -4,7 +4,7 @@ type: portfolio
 tier: experimental
 description: "Image curation and visual reference. Board by feel, not by folder."
 date: 2026-10-23
-status: TB
+status: live
 ---
 
 In the same way that a well-designed object reveals how it wants to be held,

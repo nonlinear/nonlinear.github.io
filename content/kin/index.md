@@ -4,7 +4,7 @@ type: portfolio
 tier: flagship
 description: "Design-Engineer with motion in the bones. Visual brain, animator's eye."
 date: 2026-10-23
-status: TB
+status: live
 ---
 
 In the same way that a well-designed object reveals how it wants to be held,
