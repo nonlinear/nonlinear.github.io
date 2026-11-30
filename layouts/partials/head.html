@@ -42,17 +42,18 @@
     {{ end }}
   {{ end }}
 
-  {{/* ── assets: bootstrap + nosso css ────────────────────────────────
-       static/assets/ é servido em /assets/. Ordem importa: baseline
-       primeiro, o nosso depois (playbook/bootstrap §2).
+  {{/* ── css: duas folhas, nesta ordem ───────────────────────────────
+       1. bootstrap — baseline (assets/css/vendor/, servido pelo build
+          como asset, entrada no topo do arquivo)
+       2. main.scss — fonts + functions + layout, compilado
+       Dart Sass não inlina .css com @import, então o baseline tem
+       que ser um <link> próprio. Ordem de camada é contrato.
        Todo o resto do <head> abaixo está em comment até o design fechar. */}}
-  <link rel="stylesheet" href="{{ "assets/css/bootstrap.min.css" | relURL }}" />
-
-  {{/* COMMENTED OUT — nosso css à mão, volta quando o design fechar:
-  {{ $options := dict "outputStyle" "compressed" "enableSourceMap" true }}
+  {{ $bs := resources.Get "css/vendor/bootstrap.min.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $bs.RelPermalink }}" />
+  {{ $options := dict "outputStyle" "compressed" "enableSourceMap" false }}
   {{ $style := resources.Get "css/main.scss" | css.Sass $options | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
-  */}}
 
   <!--
     This block includes CSS files listed in the page's front matter 'style' or 'css' parameter.

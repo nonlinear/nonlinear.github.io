@@ -1,0 +1,104 @@
+// Fonts — as três famílias que o site carrega, wired em /assets/fonts/.
+//
+// Medido 2026-11-30: os arquivos são .otf (nenhum .woff2 no repo).
+// Até converter para woff2, o @font-face aponta para o .otf com o
+// format() correto, e o browser usa.
+
+$fonts-path: "/assets/fonts";
+
+// Ufficio Display — a face de display. 300..700.
+@font-face {
+  font-family: "Ufficio Display";
+  src: url("#{$fonts-path}/ufficio-display/UfficioDisplay-300.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ufficio Display";
+  src: url("#{$fonts-path}/ufficio-display/UfficioDisplay-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ufficio Display";
+  src: url("#{$fonts-path}/ufficio-display/UfficioDisplay-500.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ufficio Display";
+  src: url("#{$fonts-path}/ufficio-display/UfficioDisplay-600.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ufficio Display";
+  src: url("#{$fonts-path}/ufficio-display/UfficioDisplay-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Space Grotesk — texto.
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("#{$fonts-path}/space-grotesk/SpaceGrotesk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("#{$fonts-path}/space-grotesk/SpaceGrotesk-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("#{$fonts-path}/space-grotesk/SpaceGrotesk-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("#{$fonts-path}/space-grotesk/SpaceGrotesk-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Akrobat — a face do logo.
+@font-face {
+  font-family: "Akrobat";
+  src: url("#{$fonts-path}/akrobat/Akrobat-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Akrobat";
+  src: url("#{$fonts-path}/akrobat/Akrobat-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Akrobat";
+  src: url("#{$fonts-path}/akrobat/Akrobat-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Akrobat";
+  src: url("#{$fonts-path}/akrobat/Akrobat-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
