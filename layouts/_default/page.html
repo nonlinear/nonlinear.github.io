@@ -1,0 +1,34 @@
+{{- /* DEFAULT PAGE — the base markdown layout.
+
+   Every markdown surfaced on the site that has no specific type lands here:
+   a plain document, an article without ceremony, a note. This is the layout
+   the studio's editorial pipeline writes into, unpretified, until a type says
+   otherwise.
+
+   `article` and `portfolio` are EXCEPTIONS on top of this one, not siblings.
+   Order of specificity (owner, 2026-11-30):
+
+       layouts/<type>/page.html   → type declared in front matter (cover, article, portfolio)
+       layouts/_default/page.html → everything else
+
+   Content order is the enhancement hook: the partials below emit stable
+   class names (.doc, .doc-body) so a future animation layer can target the
+   document by name instead of by tag. No JavaScript hijack, no wrapper that
+   has to be unwrapped later — the markdown IS the page. */ -}}
+
+{{ partial "html.html" . }}
+    {{ partial "head.html" . }}
+    <body>
+
+        <main class="container">
+            <article class="doc">
+                <div class="doc-body">
+                    {{ .Content }}
+                </div>
+            </article>
+        </main>
+
+      {{ partial "scripts.html" . }}
+    </body>
+
+</html>
