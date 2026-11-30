@@ -42,9 +42,17 @@
     {{ end }}
   {{ end }}
 
+  {{/* ── assets: bootstrap + nosso css ────────────────────────────────
+       static/assets/ é servido em /assets/. Ordem importa: baseline
+       primeiro, o nosso depois (playbook/bootstrap §2).
+       Todo o resto do <head> abaixo está em comment até o design fechar. */}}
+  <link rel="stylesheet" href="{{ "assets/css/bootstrap.min.css" | relURL }}" />
+
+  {{/* COMMENTED OUT — nosso css à mão, volta quando o design fechar:
   {{ $options := dict "outputStyle" "compressed" "enableSourceMap" true }}
   {{ $style := resources.Get "css/main.scss" | css.Sass $options | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
+  */}}
 
   <!--
     This block includes CSS files listed in the page's front matter 'style' or 'css' parameter.

@@ -79,6 +79,13 @@
 </script>
 
 
+{{/* ── assets/javascript: bootstrap bundle ──────────────────────────
+     vem de static/assets/javascript/ → servido em /assets/javascript/.
+     Popper já está dentro do .bundle. O resto daqui pra baixo está
+     em comment até o design fechar. */}}
+  <script src="{{ "assets/javascript/lib/bootstrap.bundle.min.js" | relURL }}" defer></script>
+
+<!-- COMMENTED OUT — gating por front matter + tippy, volta quando o design fechar ↓
 {{ $hasBootstrap := false }}
 {{ with .Params.style }}
   {{ range . }}
@@ -113,6 +120,4 @@
     });
   </script>
 {{ end }}
-
-
-
+  ↑ fim do bloco comentado -->
