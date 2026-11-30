@@ -26,22 +26,6 @@
 
   <title>{{ .Page.Title }}</title>
   <meta content="{{ default .Site.Params.author .Params.author }}" name="author" />
-  <!-- Dynamically included fonts -->
-  {{ with .Params.fonts }}
-    {{ range . }}
-      <link rel="preload" as="font" href="{{ printf "fonts/%s.woff2" . | absURL }}" type="font/woff2" crossorigin>
-      <style>
-        @font-face {
-          font-family: '{{ . }}';
-          src: url('{{ printf "fonts/%s.woff2" . | absURL }}') format('woff2');
-          font-weight: 400;
-          font-style: normal;
-          font-display: swap;
-        }
-      </style>
-    {{ end }}
-  {{ end }}
-
   {{/* ── css: duas folhas, nesta ordem ───────────────────────────────
        1. bootstrap — baseline (assets/css/vendor/, servido pelo build
           como asset, entrada no topo do arquivo)

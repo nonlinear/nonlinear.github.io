@@ -1,37 +1,62 @@
 // Layout — os nossos seletores. Baseline é o Bootstrap; aqui só o que
 // ele não tem.
 //
-// Tipografia é onde o Bootstrap não decide por nós: ele traz size e
-// weight por tag, mas não a família. Os três papéis (logo, display,
-// texto) vivem em functions.scss.
+// Os quatro estilos de texto do visual contract, cada um num seletor:
+//
+//   logo     Ufficio Display 400   40px / 40
+//   header 2 Tropical Morline 400  40px / 40
+//   header 3 Tropical Morline 400  24px / 24
+//   Text 1   Akrobat Light         16px / 18
+//   title    Akrobat Regular       15px / auto
+//   button   Ufficio Display 400   16px / 20
 
 body {
   font-family: $font-text;
-  font-weight: $weight-regular;
-  line-height: 1.5;
+  font-weight: $weight-light;
+  font-size: $size-text;
+  line-height: 18px;
+  color: $label-primary;
 }
 
-// h1..h3 são display; h4..h6 são texto. Uma família só por papel.
-h1,
-h2,
-h3 {
-  font-family: $font-display;
-  font-weight: $weight-semibold;
-  line-height: 1.15;
-  margin-bottom: 0.5em;
-}
-
-h1 { font-size: $size-h1; }
-h2 { font-size: $size-h2; }
-h3 { font-size: $size-h3; }
-
-// O logo. Uma classe, não uma tag — o logo não é um heading.
+// Logo — Ufficio Display. Não é um heading.
 .logo {
   font-family: $font-logo;
-  font-weight: $weight-bold;
-  letter-spacing: -0.02em;
-  text-transform: lowercase;
+  font-weight: $weight-regular;
+  font-size: $size-logo;
+  line-height: 1;
 }
 
-// Widgets por página (.illustration-preview) ficam de fora até o
-// design decidir. O CSS antigo está no histórico, em a8e74ba.
+// h1..h6 — Tropical Morline. h1 = header 2, h2 = header 3.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-header;
+  font-weight: $weight-regular;
+  margin-bottom: 0;
+}
+
+h1 {
+  font-size: $size-header2;
+  line-height: 1;
+}
+
+h2 {
+  font-size: $size-header3;
+  line-height: 1;
+}
+
+.title {
+  font-family: $font-text;
+  font-weight: $weight-regular;
+  font-size: $size-title;
+}
+
+.btn {
+  font-family: $font-logo;
+  font-weight: $weight-regular;
+  font-size: $size-button;
+  line-height: 20px;
+}

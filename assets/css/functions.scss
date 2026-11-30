@@ -1,28 +1,44 @@
-$gap: 8px;
-$gap2: $gap * 2;
-$gap3: $gap * 3;
-$gap4: $gap * 4;
-$gap5: $gap * 5;
-$gap6: $gap * 6;
-$gap7: $gap * 7;
-$gap8: $gap * 8;
-$gap9: $gap * 9;
-$gap10: $gap * 10;
-$gaphalf: $gap * 0.5;
+// Tokens — os valores do visual contract, e nada mais.
+//
+// Fonte: about/visual contract.figcraft
+//   coleção Colors   → cores
+//   coleção Spacing  → a escala, base 8
+//   coleção Fonts    → os três papéis
 
-// ── typography roles ────────────────────────────────────────────────
-// Três famílias, três papéis. Troc
-// qualquer papel aqui muda o site inteiro.
-$font-logo: "Akrobat", system-ui, sans-serif;
-$font-display: "Ufficio Display", system-ui, sans-serif;
-$font-text: "Space Grotesk", system-ui, sans-serif;
+// ── spacing: base 8 ──────────────────────────────────────────────────
+$s-half: 4px;    // Spacing/0.5x
+$s1: 8px;        // Spacing/1x
+$s2: 16px;       // Spacing/2x
+$s3: 24px;       // Spacing/3x
+$s4: 32px;       // Spacing/4x
+$s5: 40px;       // Spacing/5x
+$s6: 48px;       // Spacing/6x
+$s8: 64px;       // Spacing/8x
+$s10: 80px;      // Spacing/10x
 
-// Escala — rem, um passo por nível. Não inventar tamanho fora desta lista.
-$size-ui: 0.875rem;      // 14px — metadado, label, captions
-$size-body: 1rem;        // 16px — texto corrente
-$size-h3: 1.375rem;      // 22px
-$size-h2: 1.75rem;       // 28px
-$size-h1: 2.5rem;        // 40px
+// ── color ────────────────────────────────────────────────────────────
+$accent-cyan: #00c0e8;     // Accents/Cyan
+$accent-pink: #ff2d55;     // Accents/Pink
+$accent-olive: #777624;    // Accents/Olive
+$bg-primary: #ffffff;      // Backgrounds/Primary
+$bg-elevated: #ffffff;     // Backgrounds/Tertiary - Elevated
+$label-primary: #000000;   // Labels/Primary
+$label-secondary: #999999; // Labels/Secondary
+$border-subtle: #cccccc;   // Borders/Subtle
+
+// ── typography ───────────────────────────────────────────────────────
+// Papel, não arquivo. Trocar aqui muda o site inteiro.
+$font-logo: "Ufficio Display", system-ui, sans-serif;   // Fonts/Logo
+$font-header: "Tropical Morline", system-ui, sans-serif; // Fonts/Header
+$font-text: "Akrobat", system-ui, sans-serif;            // Fonts/Text
+
+// Tamanhos — os do contract. Nenhum fora desta lista.
+$size-logo: 40px;     // logo 40/40
+$size-header2: 40px;  // header 2 40/40
+$size-header3: 24px;  // header 3 24/24
+$size-text: 16px;     // Text 1 16/18
+$size-title: 15px;    // title 15/auto
+$size-button: 16px;   // button 16/20
 
 $weight-light: 300;
 $weight-regular: 400;
@@ -30,15 +46,8 @@ $weight-medium: 500;
 $weight-semibold: 600;
 $weight-bold: 700;
 
-$link: black;
-$hover: grey;
-$color-bg: #666;
-$color-fg: white;
+// ── layout ───────────────────────────────────────────────────────────
 $container: 500px;
-
-$delay: 300ms;
-
 $display-md: 800px;
 $display-sm: 500px;
-
 $bp: 700px;
