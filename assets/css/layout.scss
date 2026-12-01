@@ -85,6 +85,9 @@ aside {
   .logo {
     text-align: right;
     text-transform: uppercase;
+    h1 {
+      font-family: $font-logo;
+    }
     h1:last-of-type {
       color: #999;
     }
