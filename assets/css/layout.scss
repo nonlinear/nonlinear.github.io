@@ -66,3 +66,27 @@ h2 {
   border: dashed 2px red;
   padding: $gap-3;
 }
+.divider {
+  height: 100%;
+  background-color: #ccc;
+  width: 1px;
+}
+main.container {
+  padding: $gap-5;
+  display: grid;
+  grid-template-columns: 1fr 1px 3fr;
+  gap: $gap-3;
+}
+aside {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  max-height: 100vh;
+  gap: $gap-3;
+  .logo {
+    text-align: right;
+    text-transform: uppercase;
+    h1:last-of-type {
+      color: #999;
+    }
+  }
+}
