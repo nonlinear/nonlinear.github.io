@@ -60,3 +60,9 @@ h2 {
   font-size: $size-button;
   line-height: 20px;
 }
+
+
+.pending {
+  border: dashed 2px red;
+  padding: $gap-3;
+}

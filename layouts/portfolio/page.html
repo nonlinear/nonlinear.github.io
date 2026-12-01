@@ -3,14 +3,17 @@
     <body>
 
         <main class="container">
-                        {{ partial "portfolio/help.html" . }}
-                        {{ .Content }}
-                        {{ partial "portfolio/roadmap.html" . }}
+          {{ partial "sidebar.html" . }}
+          <div class="divider"></div>
+        <article class="content">
+         
+          {{ .Content }}
+          {{ partial "portfolio/roadmap.html" . }}
+           {{ partial "portfolio/help.html" . }}
+        </article>
                         
               
         </main>
-
-
 
       {{ partial "scripts.html" . }}
     </body>
