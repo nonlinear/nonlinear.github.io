@@ -113,3 +113,51 @@ $fonts-path: "/assets/fonts";
   font-style: normal;
   font-display: swap;
 }
+
+
+// ── spacing: base 8 ──────────────────────────────────────────────────
+$gap-half: 4px;    // Spacing/0.5x
+$gap-1: 8px;        // Spacing/1x
+$gap-2: 16px;       // Spacing/2x
+$gap-3: 24px;       // Spacing/3x
+$gap-4: 32px;       // Spacing/4x
+$gap-5: 40px;       // Spacing/5x
+$gap-6: 48px;       // Spacing/6x
+$gap-8: 64px;       // Spacing/8x
+$gap-10: 80px;      // Spacing/10x
+
+// ── color ────────────────────────────────────────────────────────────
+$accent-cyan: #00c0e8;     // Accents/Cyan
+$accent-pink: #ff2d55;     // Accents/Pink
+$accent-olive: #777624;    // Accents/Olive
+$bg-primary: #ffffff;      // Backgrounds/Primary
+$bg-elevated: #ffffff;     // Backgrounds/Tertiary - Elevated
+$label-primary: #000000;   // Labels/Primary
+$label-secondary: #999999; // Labels/Secondary
+$border-subtle: #cccccc;   // Borders/Subtle
+
+// ── typography ───────────────────────────────────────────────────────
+// Papel, não arquivo. Trocar aqui muda o site inteiro.
+$font-logo: "Ufficio Display", system-ui, sans-serif;   // Fonts/Logo
+$font-header: "Tropical Morline", system-ui, sans-serif; // Fonts/Header
+$font-text: "Akrobat", system-ui, sans-serif;            // Fonts/Text
+
+// Tamanhos — os do contract. Nenhum fora desta lista.
+$size-logo: 40px;     // logo 40/40
+$size-header2: 40px;  // header 2 40/40
+$size-header3: 24px;  // header 3 24/24
+$size-text: 16px;     // Text 1 16/18
+$size-title: 15px;    // title 15/auto
+$size-button: 16px;   // button 16/20
+
+$weight-light: 300;
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+
+// ── layout ───────────────────────────────────────────────────────────
+$container: 500px;
+$display-md: 800px;
+$display-sm: 500px;
+$bp: 700px;

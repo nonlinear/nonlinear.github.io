@@ -26,15 +26,7 @@
 
   <title>{{ .Page.Title }}</title>
   <meta content="{{ default .Site.Params.author .Params.author }}" name="author" />
-  {{/* ── css: duas folhas, nesta ordem ───────────────────────────────
-       1. bootstrap — baseline (assets/css/vendor/, servido pelo build
-          como asset, entrada no topo do arquivo)
-       2. main.scss — fonts + functions + layout, compilado
-       Dart Sass não inlina .css com @import, então o baseline tem
-       que ser um <link> próprio. Ordem de camada é contrato.
-       Todo o resto do <head> abaixo está em comment até o design fechar. */}}
-  {{ $bs := resources.Get "css/vendor/bootstrap.min.css" | fingerprint }}
-  <link rel="stylesheet" href="{{ $bs.RelPermalink }}" />
+  <link rel="stylesheet" href="{{ "assets/css/bootstrap.min.css" | absURL }}" />
   {{ $options := dict "outputStyle" "compressed" "enableSourceMap" false }}
   {{ $style := resources.Get "css/main.scss" | css.Sass $options | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" />

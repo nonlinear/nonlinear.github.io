@@ -14,7 +14,7 @@
    sentence. A section announcing zero needs is still a section asking. */ -}}
 
 {{ $p := .File.ContentBaseName }}
-{{ $hp := index (index hugo.Data $p) "help" }}
+{{ $hp := index (index .Site.Data $p) "help" }}
 
 {{ if not $hp }}
   {{ warnf "help: no data/%s/help.yaml — run site-publish.py --project %s" $p $p }}

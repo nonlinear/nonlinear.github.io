@@ -30,7 +30,7 @@
    emits <time datetime> and nothing else. */ -}}
 
 {{ $p := .File.ContentBaseName }}
-{{ $rm := index (index hugo.Data $p) "roadmap" }}
+{{ $rm := index (index .Site.Data $p) "roadmap" }}
 
 {{ if not $rm }}
   {{ warnf "roadmap: no data/%s/roadmap.yaml — run site-publish.py --project %s" $p $p }}

@@ -1,18 +1,5 @@
-// Baseline — a única entrada compilada.
-//
-// Ordem = contrato (playbook/bootstrap §2):
-//   1. fonts        — os arquivos e as famílias
-//   2. bootstrap    — o framework
-//   3. functions    — nossos tokens (só variáveis)
-//   4. layout       — nossos seletores
-//
-// Fontes estão fora do Bootstrap de propósito: o @font-face precisa
-// vir antes de qualquer regra que use a família.
 
-@import "fonts";
-// Bootstrap entra por <link>, antes desta folha (head.html).
-// Dart Sass não inlina .css com @import: ele emite @import de URL,
-// e o CSS resultante quebra no browser. Uma folha por camada.
-
-@import "functions";
+@import "mixins";
+@import "base";
+@import "bootstrap";
 @import "layout";
