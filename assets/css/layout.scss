@@ -66,22 +66,32 @@ h2 {
   border: dashed 2px red;
   padding: $gap-3;
 }
-.divider {
-  height: 100%;
-  background-color: #ccc;
-  width: 1px;
-}
 main.container {
   padding: $gap-5;
   display: grid;
-  grid-template-columns: 1fr 1px 3fr;
-  gap: $gap-3;
+  grid-template-columns: 1fr 3fr;
+
+}
+
+// Markdown flow — todo elemento depois de outro recebe 16px acima.
+// :where() mantém especificidade 0 mas o article.content dá (0,1,0), acima
+// do reboot do Bootstrap (p{...,h1{...), que zera margin-top.
+article.content > * + * {
+  margin-top: $gap-2;
 }
 aside {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  max-height: 100vh;
+  position: sticky;
+  top: $gap-5;
+  height: calc(100vh - #{$gap-5 * 2});
+  display: flex;
+  flex-direction: column;
   gap: $gap-3;
+  margin-right: $gap-3;
+  padding-right: $gap-3;
+  border-right: solid 1px #ccc;
+  > * {
+    flex-shrink: 0;
+  }
   .logo {
     text-align: right;
     text-transform: uppercase;
@@ -91,5 +101,8 @@ aside {
     h1:last-of-type {
       color: #999;
     }
+  }
+  nav.about {
+    margin-top: auto;
   }
 }

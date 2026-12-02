@@ -4,9 +4,8 @@
 
         <main class="container">
           {{ partial "sidebar.html" . }}
-          <div class="divider"></div>
         <article class="content">
-         
+         <h1>{{ .Title }}</h1>
           {{ .Content }}
           {{ partial "portfolio/roadmap.html" . }}
            {{ partial "portfolio/help.html" . }}
