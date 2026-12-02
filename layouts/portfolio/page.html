@@ -5,13 +5,14 @@
         <main class="container">
           {{ partial "sidebar.html" . }}
         <article class="content">
-         <h1>{{ .Title }}</h1>
+       <div class="title">  <h1>{{ .Title }}</h1>
+      </div>
           {{ .Content }}
           {{ partial "portfolio/roadmap.html" . }}
            {{ partial "portfolio/help.html" . }}
         </article>
                         
-              
+        
         </main>
 
       {{ partial "scripts.html" . }}

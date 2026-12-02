@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://nonlinearstudio.org/assets/css/bootstrap.min.css" />
   
   
-  <link rel="stylesheet" href="/css/main.436a633fca547d1564ed9c874c5a38789276b2197425d32e464c80367a06b5ef.css" />
+  <link rel="stylesheet" href="/css/main.26597c1c5a500235dafce4b92a64097f9645580d8246555b13c2f1fa21cae516.css" />
 
   
 
@@ -69,30 +69,6 @@
   <meta property="og:description" content="Comics and illustration pipeline. Panels, sequencing, ink." />
 
   
-  <script src="/js/global/mermaid.min.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'forest',
-        flowchart: {
-          curve: 'monotoneY'
-        }
-      });
-
-      
-      document.querySelectorAll('pre code.language-mermaid').forEach((block) => {
-        const pre = block.parentElement;
-        const code = block.textContent;
-        const div = document.createElement('div');
-        div.className = 'mermaid';
-        div.textContent = code;
-        pre.replaceWith(div);
-      });
-
-      mermaid.run();
-    });
-  </script>
 
   
   <script defer data-domain="nonlinear.nyc" src="https://analytics.nonlinear.nyc/js/script.js"></script>
@@ -116,7 +92,8 @@
 </nav>
 </aside>
         <article class="content">
-         <h1>Illo</h1>
+       <div class="title">  <h1>Illo</h1>
+      </div>
           <p>In the same way that a well-designed object reveals how it wants to be held,
 this product reveals how it wants to be used before anyone reads a word. That is
 the whole ambition: cognition that shows itself in the surface.</p>
@@ -652,10 +629,34 @@ earned, and nothing claims to be finished.</p>
 
         </article>
                         
-              
+        
         </main>
 
       <script src="https://nonlinearstudio.org/assets/javascript/bootstrap.bundle.min.js" defer></script>
+<script src="https://nonlinearstudio.org/assets/javascript/mermaid.min.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      themeVariables: {
+        fontFamily: '"Akrobat", system-ui, sans-serif',
+        fontWeight: '600'
+      },
+      flowchart: {
+        curve: 'basis'
+      }
+    });
+    document.querySelectorAll('pre code.language-mermaid').forEach(function (block) {
+      var pre = block.parentElement;
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = block.textContent;
+      pre.replaceWith(div);
+    });
+    mermaid.run();
+  });
+</script>
 
     </body>
 

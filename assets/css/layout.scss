@@ -67,17 +67,26 @@ h2 {
   padding: $gap-3;
 }
 main.container {
-  padding: $gap-5;
   display: grid;
   grid-template-columns: 1fr 3fr;
-
 }
 
 // Markdown flow — todo elemento depois de outro recebe 16px acima.
 // :where() mantém especificidade 0 mas o article.content dá (0,1,0), acima
 // do reboot do Bootstrap (p{...,h1{...), que zera margin-top.
+article.content {
+  margin-bottom: $gap-5;
+}
+
 article.content > * + * {
   margin-top: $gap-2;
+}
+
+article.content .title {
+  position: sticky;
+  top: 0;
+  padding-top: $gap-5;
+  background-color: #fff;
 }
 aside {
   position: sticky;
