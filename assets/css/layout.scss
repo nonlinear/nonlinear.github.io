@@ -14,7 +14,7 @@ body {
   font-family: $font-text;
   font-weight: $weight-light;
   font-size: $size-text;
-  line-height: 18px;
+  line-height: 130%;
   color: $label-primary;
 }
 
@@ -23,7 +23,7 @@ body {
   font-family: $font-logo;
   font-weight: $weight-regular;
   font-size: $size-logo;
-  line-height: 1;
+  line-height: 130%;
 }
 
 // h1..h6 — Tropical Morline. h1 = header 2, h2 = header 3.
@@ -40,12 +40,12 @@ h6 {
 
 h1 {
   font-size: $size-header2;
-  line-height: 1;
+  line-height: 130%;
 }
 
 h2 {
   font-size: $size-header3;
-  line-height: 1;
+  line-height: 130%;
 }
 
 .title {
@@ -58,7 +58,7 @@ h2 {
   font-family: $font-logo;
   font-weight: $weight-regular;
   font-size: $size-button;
-  line-height: 20px;
+  line-height: 130%;
 }
 
 
