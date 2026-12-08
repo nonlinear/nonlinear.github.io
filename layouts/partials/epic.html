@@ -1,9 +1,13 @@
+{{- /* Epic — uma pílula com popover. Espera um epic do roadmap.yaml:
+       .title, .goal, .id, .since. Body-only: sem header.
+
+       Os data-bs-* são os mesmos do roadmap-pill de propósito: sem
+       data-bs-trigger o Bootstrap cai em "click" e o hover não abre. */ -}}
 <button type="button" class="epic"
         data-bs-toggle="popover"
         data-bs-trigger="hover focus"
         data-bs-placement="top"
         data-bs-html="true"
-        data-bs-title="Popover title"
-        data-bs-content="<p>[epic goal]</p><p>[epic id] - [human date]</p>">
-[Epic name here]
+        data-bs-content="{{ with .goal }}<strong>{{ . }}</strong><br>{{ end }}<code>{{ .id }}</code>">
+  {{ .title }}
 </button>
