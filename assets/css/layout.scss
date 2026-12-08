@@ -36,7 +36,11 @@ h1 {
 }
 
 h2 {
-  @include font-h2;
+  @include font-h1;
+}
+
+h3 {
+  @include font-h3;
 }
 
 .title {
@@ -109,11 +113,22 @@ aside {
     margin-top: auto;
   }
 }
-// Roadmap — pílulas em fluxo, nada mais.
+// Roadmap — pílulas em grid, nada mais.
 .roadmap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $gap-1;
+  display: block;
+}
+
+// O div que abraça o loop: grid com células inline, 4px nos dois eixos.
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, max-content));
+  grid-auto-flow: row;
+  justify-content: start;
+  gap: $gap-half $gap-half;
+
+  > .epic {
+    justify-self: start;
+  }
 }
 
 button {

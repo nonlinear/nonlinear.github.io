@@ -194,7 +194,7 @@ $transition: $time-fast $ease-out;
 @mixin font-h1 {
   font-family: $font-header;
   font-weight: $weight-regular;
-  font-size: $size-header2;
+  font-size: 40px;
   line-height: 40px;
   color: $color-fg;
 }
@@ -202,16 +202,16 @@ $transition: $time-fast $ease-out;
 @mixin font-h2 {
   font-family: $font-header;
   font-weight: $weight-regular;
-  font-size: $size-header3;
-  line-height: 24px;
+  font-size: 40px;
+  line-height: 40px;
   color: $color-fg;
 }
 
 @mixin font-h3 {
-  font-family: $font-text;
+  font-family: $font-header;
   font-weight: $weight-regular;
-  font-size: $size-title;
-  line-height: 18px;
+  font-size: 24px;
+  line-height: 24px;
   color: $color-fg;
 }
 

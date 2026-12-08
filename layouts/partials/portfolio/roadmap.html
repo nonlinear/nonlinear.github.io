@@ -4,11 +4,41 @@
 {{ if not $rm }}
   {{ warnf "roadmap: no data/%s/roadmap.yaml — run site-publish.py --project %s" $p $p }}
 {{ else }}
-{{- /* One list. No headings, no dates, no counters. Owner, 2026-12-07:
-       "no geral limpa o roadmap ao maximo" — a pill that opens a popover on
-       hover, and nothing else. The columns were scaffolding around one row. */ -}}
+{{- /* Roadmap — three columns, from about/visual contract.figcraft ("screens",
+       frame "screen 1"). Structure is the Figma's, not invented:
+
+         h2 > Roadmap
+         col: h3 > title, then div wrapping the epic loop
+         divider between columns
+
+       The loop holds nothing but epic.html. Any date, counter or wrapper
+       belongs to the epic partial, not here.
+
+       "Recently done" = the last 10 done epics, ordered by `since` desc. */ -}}
 <section class="roadmap" aria-label="Roadmap {{ $p }}">
-  {{ range where $rm.epics "status" "active" }}{{ partial "epic.html" . }}{{ end }}
-  {{ range where $rm.epics "status" "planning" }}{{ partial "epic.html" . }}{{ end }}
+  <h2>Roadmap</h2>
+
+  {{ $cols := slice
+       (dict "key" "active"   "title" "Currently working" "limit" 0)
+       (dict "key" "planning" "title" "Coming soon"       "limit" 0)
+       (dict "key" "done"     "title" "Recently done"     "limit" 10) }}
+
+  <div class="roadmap-grid">
+  {{ range $cols }}
+    {{ $key := .key }}
+    {{ $limit := .limit }}
+    {{ $items := where $rm.epics "status" $key }}
+    {{ if and (gt $limit 0) (gt (len $items) $limit) }}
+      {{ $items = first $limit (sort $items "since" "desc") }}
+    {{ end }}
+
+    <div class="roadmap-col roadmap-col--{{ $key }}">
+      <h3>{{ .title }}</h3>
+      <div class="roadmap-loop">
+        {{ range $items }}{{ partial "epic.html" . }}{{ end }}
+      </div>
+    </div>
+  {{ end }}
+  </div>
 </section>
 {{ end }}
