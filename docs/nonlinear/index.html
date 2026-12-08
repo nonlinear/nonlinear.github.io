@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://nonlinearstudio.org/assets/css/bootstrap.min.css" />
   
   
-  <link rel="stylesheet" href="/css/main.42cda548b2105ad0c72f88d63a537209092ae9c66e59293a3a7e8282401be404.css" />
+  <link rel="stylesheet" href="/css/main.12d1e3319b59ed3e4abb7c3e75076225ae874dbfed1b3139167231fe324228a0.css" />
 
   
 
@@ -94,27 +94,13 @@
         <article class="content">
        <div class="title">  <h1>Nonlinear</h1>
       </div>
-          <p>In the same way that a well-designed object reveals how it wants to be held,
-this product reveals how it wants to be used before anyone reads a word. That is
-the whole ambition: cognition that shows itself in the surface.</p>
-<h2 id="what-it-is">What it is</h2>
-<p>It began as an internal instrument and stayed one. The shape came from use, not
-from specification — every part that survived is a part someone reached for more
-than once. What follows is a description of that shape.</p>
-<h2 id="how-it-works">How it works</h2>
-<p>Three movements, in order. First the intake, where material arrives unformed.
-Then the reduction, where it is made small enough to hold. Finally the return,
-where it goes back out into the same world that produced it.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-  A[intake] --&gt; B[reduction]
-  B --&gt; C{holds?}
-  C --&gt;|yes| D[return]
-  C --&gt;|no| B
-</code></pre><h2 id="status">Status</h2>
-<p>Working, with the usual caveats. Nothing here asks for attention it has not
-earned, and nothing claims to be finished.</p>
-
           
+          <button type="button" class="epic"
+        data-bs-toggle="popover"
+        data-bs-title="Popover title"
+        data-bs-content="<p>[epic goal]</p><p>[epic id] - [human date]</p>">
+[Epic name here]
+</button>
 
 
 
@@ -604,6 +590,26 @@ earned, and nothing claims to be finished.</p>
 </section>
 
 
+          <p>In the same way that a well-designed object reveals how it wants to be held,
+this product reveals how it wants to be used before anyone reads a word. That is
+the whole ambition: cognition that shows itself in the surface.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>It began as an internal instrument and stayed one. The shape came from use, not
+from specification — every part that survived is a part someone reached for more
+than once. What follows is a description of that shape.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Three movements, in order. First the intake, where material arrives unformed.
+Then the reduction, where it is made small enough to hold. Finally the return,
+where it goes back out into the same world that produced it.</p>
+<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
+  A[intake] --&gt; B[reduction]
+  B --&gt; C{holds?}
+  C --&gt;|yes| D[return]
+  C --&gt;|no| B
+</code></pre><h2 id="status">Status</h2>
+<p>Working, with the usual caveats. Nothing here asks for attention it has not
+earned, and nothing claims to be finished.</p>
+
            
 
 
@@ -643,39 +649,9 @@ earned, and nothing claims to be finished.</p>
         
         </main>
 
-      <script src="https://nonlinearstudio.org/assets/javascript/bootstrap.bundle.min.js" defer></script>
-<script src="https://nonlinearstudio.org/assets/javascript/mermaid.min.js" defer></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: 'default',
-      themeVariables: {
-        fontFamily: '"Akrobat", system-ui, sans-serif',
-        fontWeight: '600'
-      },
-      flowchart: {
-        curve: 'basis'
-      }
-    });
-    document.querySelectorAll('pre code.language-mermaid').forEach(function (block) {
-      var pre = block.parentElement;
-      var div = document.createElement('div');
-      div.className = 'mermaid';
-      div.textContent = block.textContent;
-      pre.replaceWith(div);
-    });
-    mermaid.run();
-  });
-</script>
+      <script type="module" src="https://nonlinearstudio.org/assets/javascript/bootstrap.bundle.min.js"></script>
 
-<style>
-  .mermaid, .mermaid svg, .mermaid .nodeLabel, .mermaid .edgeLabel,
-  .mermaid span.nodeLabel, .mermaid text {
-    font-family: "Akrobat", system-ui, sans-serif !important;
-    font-weight: 600 !important;
-  }
-</style>
+
 
     </body>
 

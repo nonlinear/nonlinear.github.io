@@ -7,8 +7,9 @@
         <article class="content">
        <div class="title">  <h1>{{ .Title }}</h1>
       </div>
-          {{ .Content }}
+          
           {{ partial "portfolio/roadmap.html" . }}
+          {{ .Content }}
            {{ partial "portfolio/help.html" . }}
         </article>
                         

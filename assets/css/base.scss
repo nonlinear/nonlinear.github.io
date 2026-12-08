@@ -118,8 +118,8 @@ $fonts-path: "/assets/fonts";
 // ── spacing: base 8 ──────────────────────────────────────────────────
 $gap-half: 4px;    // Spacing/0.5x
 $gap-1: 8px;        // Spacing/1x
-$spacing: 16px;    // Spacing — rhythm entre textos, headers e blocos
 $gap-2: 16px;       // Spacing/2x
+$spacing: $gap-2;   // rhythm entre textos, headers e blocos
 $gap-3: 24px;       // Spacing/3x
 $gap-4: 32px;       // Spacing/4x
 $gap-5: 40px;       // Spacing/5x
@@ -134,7 +134,8 @@ $accent-olive: #777624;    // Accents/Olive
 $color-bg: #ffffff;   // Backgrounds/Primary
 $color-fg: #000000;   // Labels/Primary
 $label-secondary: #999999; // Labels/Secondary
-$border-subtle: #cccccc;   // Borders/Subtle
+$border: #cccccc;         // Borders/Subtle
+$border-hover: $label-secondary; // Borders/Hover
 
 // ── typography ───────────────────────────────────────────────────────
 // Papel, não arquivo. Trocar aqui muda o site inteiro.
@@ -160,3 +161,42 @@ $weight-bold: 700;
 $display-md: 1000px;
 $display-sm: 500px;
 $bp: 700px;
+
+
+// ── motion ───────────────────────────────────────────
+$time-fast: 150ms;
+$ease-out: ease-out;
+
+// ── shadow ───────────────────────────────────────────
+$shadow-inner: inset $gap-half $gap-half 0 rgba($color-fg, 0.1);  // inner, x/y 4, blur 0
+$shadow-hover: 0 0 $gap-1 $gap-1 rgba($color-fg, 0.1);            // outer, xy 0, blur/spread 8
+$transition: $time-fast $ease-out;           
+
+
+
+
+@mixin font-text {
+      font-family: $font-text;
+    font-weight: $weight-regular;
+    font-size: $size-text;
+    line-height: 130%;
+}
+
+@mixin font-logo {
+  // logo logic here
+}
+
+@mixin font-h1 {
+  // h1 logic here
+}
+
+@mixin font-h2 {
+  
+}
+@mixin font-h3 {
+  
+}
+
+@mixin font-button {
+  
+}
