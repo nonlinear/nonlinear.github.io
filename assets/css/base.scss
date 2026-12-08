@@ -176,27 +176,49 @@ $transition: $time-fast $ease-out;
 
 
 @mixin font-text {
-      font-family: $font-text;
-    font-weight: $weight-regular;
-    font-size: $size-text;
-    line-height: 130%;
+  font-family: $font-text;
+  font-weight: $weight-regular;
+  font-size: $size-text;
+  line-height: 23.4px;
+  color: $color-fg;
 }
 
 @mixin font-logo {
-  // logo logic here
+  font-family: $font-logo;
+  font-weight: $weight-regular;
+  font-size: $size-logo;
+  line-height: 40px;
+  color: $color-fg;
 }
 
 @mixin font-h1 {
-  // h1 logic here
+  font-family: $font-header;
+  font-weight: $weight-regular;
+  font-size: $size-header2;
+  line-height: 40px;
+  color: $color-fg;
 }
 
 @mixin font-h2 {
-  
+  font-family: $font-header;
+  font-weight: $weight-regular;
+  font-size: $size-header3;
+  line-height: 24px;
+  color: $color-fg;
 }
+
 @mixin font-h3 {
-  
+  font-family: $font-text;
+  font-weight: $weight-regular;
+  font-size: $size-title;
+  line-height: 18px;
+  color: $color-fg;
 }
 
 @mixin font-button {
-  
+  font-family: $font-logo;
+  font-weight: $weight-regular;
+  font-size: $size-button;
+  line-height: 20px;
+  color: $color-fg;
 }
