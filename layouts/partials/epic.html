@@ -11,6 +11,6 @@
         data-bs-trigger="hover focus"
         data-bs-placement="top"
         data-bs-html="true"
-        data-bs-content="{{ with .goal }}{{ . }}<br>{{ end }}{{ .id }}">
+        data-bs-content="{{ with .goal }}<p>{{ . }}</p>{{ end }}<p>{{ .id }}</p>">
   {{ .title }}
 </button>
