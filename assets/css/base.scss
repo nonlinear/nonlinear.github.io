@@ -119,13 +119,14 @@ $fonts-path: "/assets/fonts";
 $gap-half: 4px;    // Spacing/0.5x
 $gap-1: 8px;        // Spacing/1x
 $gap-2: 16px;       // Spacing/2x
-$spacing: $gap-2;   // rhythm entre textos, headers e blocos
 $gap-3: 24px;       // Spacing/3x
 $gap-4: 32px;       // Spacing/4x
 $gap-5: 40px;       // Spacing/5x
 $gap-6: 48px;       // Spacing/6x
-$gap-8: 64px;       // Spacing/8x
-$gap-10: 80px;      // Spacing/10x
+$gap-8: 64px;    
+$gap-10: 80px; 
+
+$spacing: $gap-2;  
 
 // ── color ────────────────────────────────────────────────────────────
 $accent-cyan: #00c0e8;     // Accents/Cyan
@@ -177,18 +178,24 @@ $transition: $time-fast $ease-out;
 
 @mixin font-text {
   font-family: $font-text;
-  font-weight: $weight-regular;
-  font-size: $size-text;
-  line-height: 23.4px;
+  font-weight: $weight-light;
+  font-size: 16px;
+  line-height: 18px;
   color: $color-fg;
+  margin-bottom: $spacing;
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 @mixin font-logo {
   font-family: $font-logo;
   font-weight: $weight-regular;
   font-size: $size-logo;
-  line-height: 40px;
+  line-height: 20px;
   color: $color-fg;
+  margin-bottom: 0;
+
 }
 
 @mixin font-h1 {
@@ -197,6 +204,10 @@ $transition: $time-fast $ease-out;
   font-size: 40px;
   line-height: 40px;
   color: $color-fg;
+  margin-bottom: $spacing;
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 @mixin font-h2 {
@@ -205,6 +216,10 @@ $transition: $time-fast $ease-out;
   font-size: 40px;
   line-height: 40px;
   color: $color-fg;
+  margin-bottom: $spacing;
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 @mixin font-h3 {
@@ -213,6 +228,10 @@ $transition: $time-fast $ease-out;
   font-size: 24px;
   line-height: 24px;
   color: $color-fg;
+  margin-bottom: $spacing;
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 @mixin font-button {
@@ -221,4 +240,10 @@ $transition: $time-fast $ease-out;
   font-size: $size-button;
   line-height: 20px;
   color: $color-fg;
+}
+
+@mixin divider {
+  margin-right: $gap-3;
+  padding-right: $gap-3;
+  border-right: solid 1px $border;
 }

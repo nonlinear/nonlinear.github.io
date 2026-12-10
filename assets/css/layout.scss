@@ -16,9 +16,7 @@ body {
 }
 
 // Logo — Ufficio Display. Não é um heading.
-.logo {
-  @include font-logo;
-}
+
 
 // h1..h6 — Tropical Morline. h1 = header 2, h2 = header 3.
 h1,
@@ -28,7 +26,6 @@ h4,
 h5,
 h6 {
   @include font-h1;
-  margin-bottom: 0;
 }
 
 h1 {
@@ -43,9 +40,7 @@ h3 {
   @include font-h3;
 }
 
-.title {
-  @include font-h1;
-}
+
 
 .btn {
   @include font-button;
@@ -61,27 +56,23 @@ main.container {
   grid-template-columns: 1fr 3fr;
 }
 
-// Markdown flow — todo elemento depois de outro recebe 16px acima.
-// :where() mantém especificidade 0 mas o article.content dá (0,1,0), acima
-// do reboot do Bootstrap (p{...,h1{...), que zera margin-top.
+// Markdown flow — o spacing vem dos mixins de fonte (margin-bottom + last-child).
 article.content {
   margin-bottom: $gap-5;
 }
 
-article.content > * + * {
-  margin-top: $spacing;
-}
-
-article.content .title {
+.title {
   position: sticky;
   top: 0;
   padding-top: $gap-5;
   background-color: $color-bg;
+
   &::after {
     content: "";
     display: block;
     width: 100%;
     height: $spacing;
+    background: none;
     @include linear-gradient(to bottom, rgba($color-bg, 1), rgba($color-bg, 0));
   }
 }
@@ -92,20 +83,18 @@ aside {
   display: flex;
   flex-direction: column;
   gap: $gap-3;
-  margin-right: $gap-3;
-  padding-right: $gap-3;
-  border-right: solid 1px $border;
+  @include divider;
   > * {
     flex-shrink: 0;
   }
   .logo {
     text-align: right;
     text-transform: uppercase;
-    h1 {
+    p {
       @include font-logo;
       line-height: 100%;
     }
-    h1:last-of-type {
+    p:last-of-type {
       color: $label-secondary;
     }
   }
@@ -126,9 +115,9 @@ aside {
   justify-content: start;
   gap: $gap-half $gap-half;
 
-  > .epic {
-    justify-self: start;
-  }
+& > *:not(:last-of-type) {
+  @include divider;
+}
 }
 
 button {
@@ -139,11 +128,25 @@ button {
     border-radius: 20px;
  @include font-text;
     box-shadow: $shadow-inner;
-    transition: box-shadow $transition, border-color $transition;
-    // 4. troca inner por outer: xy 0, blur/spread 8px, $color-fg 10%
     &:hover {
       border-color: $border-hover;
       box-shadow: $shadow-hover;
     }
+  
   }
+}
+
+.roadmap-loop {
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: $gap-half;  
+ 
+}
+
+.roadmap {
+   margin-bottom: $gap-4;
+}
+
+button.epic {
+  margin-bottom: 0;
 }
